@@ -45,6 +45,14 @@ function fmtCountdown(endTs: number): string {
   return `${sec}s left`;
 }
 
+// First live market in the registry (by expiresAt), so the app never opens
+// on an expired market when a live one exists.
+function defaultMarketPda(): string {
+  const now = Date.now();
+  const live = MARKETS.find((m) => new Date(m.expiresAt).getTime() > now);
+  return (live ?? MARKETS[0]).pda;
+}
+
 export default function TradeApp() {
   const [kp, setKp] = useState<Keypair | null>(null);
   const [balances, setBalances] = useState<{
@@ -60,6 +68,7 @@ export default function TradeApp() {
     endTs: number;
     state: any;
   } | null>(null);
+  const [selectedPda, setSelectedPda] = useState<string>(() => defaultMarketPda());
   const [amount, setAmount] = useState("5");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<{ kind: "ok" | "err" | ""; text: string }>({
@@ -71,7 +80,10 @@ export default function TradeApp() {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const conn = useMemo(() => getConnection(), []);
-  const marketMeta = MARKETS[0];
+  const marketMeta = MARKETS.find((m) => m.pda === selectedPda) ?? MARKETS[0];
+  const expired = market
+    ? market.endTs <= Math.floor(Date.now() / 1000)
+    : new Date(marketMeta.expiresAt).getTime() <= Date.now();
 
   const refresh = useCallback(async () => {
     if (!kp) return;
@@ -101,6 +113,9 @@ export default function TradeApp() {
 
   useEffect(() => {
     if (!kp) return;
+    setMarket(null);
+    setBalances(null);
+    setClaimable(false);
     refresh();
     timer.current = setInterval(refresh, 20_000);
     return () => {
@@ -175,7 +190,7 @@ export default function TradeApp() {
   };
 
   const quote = useMemo(() => {
-    if (!market) return null;
+    if (!market || expired) return null;
     const amt = Number(amount);
     if (!Number.isFinite(amt) || amt <= 0) return null;
     try {
@@ -183,7 +198,7 @@ export default function TradeApp() {
     } catch {
       return null;
     }
-  }, [market, amount]);
+  }, [market, amount, expired]);
 
   return (
     <main className="wrap">
@@ -227,12 +242,29 @@ export default function TradeApp() {
       </section>
 
       <section className="card">
-        <h2>Live market</h2>
+        <h2>Markets</h2>
+        <div className="tabs" role="tablist" aria-label="Markets">
+          {MARKETS.map((m) => {
+            const live = new Date(m.expiresAt).getTime() > Date.now();
+            return (
+              <button
+                key={m.pda}
+                role="tab"
+                aria-selected={m.pda === marketMeta.pda}
+                className={`tab${m.pda === marketMeta.pda ? " active" : ""}${live ? "" : " expired"}`}
+                onClick={() => setSelectedPda(m.pda)}
+              >
+                {m.label}
+                <span className="tab-tag">{live ? "LIVE" : "EXPIRED"}</span>
+              </button>
+            );
+          })}
+        </div>
         {market ? (
           <>
-            <p style={{ margin: "0 0 4px", fontWeight: 600 }}>{market.name}</p>
+            <p style={{ margin: "12px 0 4px", fontWeight: 600 }}>{market.name}</p>
             <p className="muted" style={{ margin: "0 0 8px" }}>
-              {fmtCountdown(market.endTs)} · market #{market.id}
+              {expired ? "Expired" : fmtCountdown(market.endTs)} · market #{market.id}
             </p>
             <div className="bar">
               <div className="y" style={{ width: `${market.yesPct}%` }} />
@@ -242,23 +274,30 @@ export default function TradeApp() {
               {market.yesPct.toFixed(1)}
               <small>% YES</small>
             </div>
-            <div className="row" style={{ marginTop: 12 }}>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                aria-label="Amount in mUSDC"
-              />
-              <span className="muted">mUSDC</span>
-              <button className="yes" onClick={() => trade("yes")} disabled={busy}>
-                Buy YES
-              </button>
-              <button className="no" onClick={() => trade("no")} disabled={busy}>
-                Buy NO
-              </button>
-            </div>
+            {expired ? (
+              <p className="muted" style={{ marginTop: 12 }}>
+                This market has expired — trading is closed. If it has been
+                resolved, winners can claim below.
+              </p>
+            ) : (
+              <div className="row" style={{ marginTop: 12 }}>
+                <input
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
+                  aria-label="Amount in mUSDC"
+                />
+                <span className="muted">mUSDC</span>
+                <button className="yes" onClick={() => trade("yes")} disabled={busy}>
+                  Buy YES
+                </button>
+                <button className="no" onClick={() => trade("no")} disabled={busy}>
+                  Buy NO
+                </button>
+              </div>
+            )}
             {quote && (
               <p className="muted">
                 ≈ {(quote.output / 1_000_000).toFixed(2)} YES tokens for {amount}{" "}
@@ -290,7 +329,7 @@ export default function TradeApp() {
             </p>
           </>
         ) : (
-          <p className="muted">Loading the live market…</p>
+          <p className="muted">Loading the market…</p>
         )}
       </section>
 

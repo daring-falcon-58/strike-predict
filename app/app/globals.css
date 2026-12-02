@@ -72,3 +72,18 @@ footer { margin-top: 24px; color: var(--muted); font-size: 13px; line-height: 1.
 .bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; margin: 10px 0 4px; }
 .bar .y { background: var(--yes); }
 .bar .n { background: var(--no); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 0; }
+.tab {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 14px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.tab.active { border-color: var(--accent); background: #1d2436; }
+.tab.expired { opacity: 0.6; }
+.tab-tag { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+.tab.active .tab-tag { color: var(--accent); }
