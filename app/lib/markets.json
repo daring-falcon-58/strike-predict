@@ -1,1 +1,38 @@
-[{"asset":"GATE","createTx":"LXG3LoaCiE6kHLkeBDta1rcPnBnt92z8Hqa9DjW99sBuhf9dYZ1GNdeicj19gQ8uxiwn2CZTQZtfRBeH3L4aqGh","createdAt":"2026-12-01T06:29:00Z","dateWib":"2026-12-01","depositUsdc":50,"expiresAt":"2026-12-01T07:29:00Z","id":"245017332142908","label":"Strike Day-1 gate market","pda":"3J6ioSP5iTfF8a8VG9fUyffEbXbxGWn1Zj68SkDa8J2U","strike":null}]
+[
+  {
+    "asset": "GATE",
+    "createTx": "LXG3LoaCiE6kHLkeBDta1rcPnBnt92z8Hqa9DjW99sBuhf9dYZ1GNdeicj19gQ8uxiwn2CZTQZtfRBeH3L4aqGh",
+    "createdAt": "2026-12-01T06:29:00Z",
+    "dateWib": "2026-12-01",
+    "depositUsdc": 50,
+    "expiresAt": "2026-12-01T07:29:00Z",
+    "id": "245017332142908",
+    "label": "Strike Day-1 gate market",
+    "pda": "3J6ioSP5iTfF8a8VG9fUyffEbXbxGWn1Zj68SkDa8J2U",
+    "strike": null
+  },
+  {
+    "pda": "HbLjqe4eXkuFtSFSRuFbvmV9L4phJBKdtR3CwudprsQ7",
+    "id": "132909727689927",
+    "label": "SOL above $73 - Dec 2",
+    "asset": "SOL",
+    "strike": 73,
+    "dateWib": "2026-12-02",
+    "createdAt": "2026-12-02T04:34:16.887Z",
+    "expiresAt": "2026-12-03T04:34:14.000Z",
+    "createTx": "3LeJyHDx2vGqV7P1M1wpLYPcY8aovgZqv8t2ySHzWuNf9CrfAMgXCVWzRAHiJVy7yULwiVD3vVSfXmQtdgKuXasY",
+    "depositUsdc": 50
+  },
+  {
+    "pda": "3TAso4gFkmfaJFTJM41TjvgZRJQVPt2sbE5996ig4zFd",
+    "id": "212937776236292",
+    "label": "BTC above $60000 - Dec 2",
+    "asset": "BTC",
+    "strike": 60000,
+    "dateWib": "2026-12-02",
+    "createdAt": "2026-12-02T04:34:19.178Z",
+    "expiresAt": "2026-12-03T04:34:16.000Z",
+    "createTx": "2LeTGDTcnKDjeiYsjdRKhGYFU7gpMNjshXNcS5j4hT9rSMsih3gvZSca72fubWWV4vxFCsSRjm2LL3mp7XLE1zyV",
+    "depositUsdc": 50
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "dateWib": "2026-12-02",
+  "runAt": "2026-12-02T04:34:19.424Z",
+  "checkOnly": false,
+  "pyth": {
+    "SOL": {
+      "price": 72.66529347,
+      "conf": 0.04833153,
+      "age": 19,
+      "shard": 0,
+      "pda": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+    },
+    "BTC": {
+      "price": 60050.99730375,
+      "conf": 42.50269625,
+      "age": 312,
+      "shard": 1,
+      "pda": "CQanas4srymHLigVyu56ynJhKZzKYJvBa45VAsTgXSvM"
+    }
+  },
+  "strikes": {
+    "SOL": 73,
+    "BTC": 60000
+  },
+  "balancesBefore": {
+    "sol": 4.932322485,
+    "musdc": 890.1
+  },
+  "balancesAfter": {
+    "sol": 4.876723435,
+    "musdc": 790.1
+  },
+  "created": [
+    {
+      "pda": "HbLjqe4eXkuFtSFSRuFbvmV9L4phJBKdtR3CwudprsQ7",
+      "id": "132909727689927",
+      "label": "SOL above $73 - Dec 2",
+      "asset": "SOL",
+      "strike": 73,
+      "dateWib": "2026-12-02",
+      "createdAt": "2026-12-02T04:34:16.887Z",
+      "expiresAt": "2026-12-03T04:34:14.000Z",
+      "createTx": "3LeJyHDx2vGqV7P1M1wpLYPcY8aovgZqv8t2ySHzWuNf9CrfAMgXCVWzRAHiJVy7yULwiVD3vVSfXmQtdgKuXasY",
+      "depositUsdc": 50
+    },
+    {
+      "pda": "3TAso4gFkmfaJFTJM41TjvgZRJQVPt2sbE5996ig4zFd",
+      "id": "212937776236292",
+      "label": "BTC above $60000 - Dec 2",
+      "asset": "BTC",
+      "strike": 60000,
+      "dateWib": "2026-12-02",
+      "createdAt": "2026-12-02T04:34:19.178Z",
+      "expiresAt": "2026-12-03T04:34:16.000Z",
+      "createTx": "2LeTGDTcnKDjeiYsjdRKhGYFU7gpMNjshXNcS5j4hT9rSMsih3gvZSca72fubWWV4vxFCsSRjm2LL3mp7XLE1zyV",
+      "depositUsdc": 50
+    }
+  ],
+  "skipped": []
+}
